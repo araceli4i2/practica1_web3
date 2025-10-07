@@ -1,0 +1,29 @@
+body {
+padding: 0;
+  text-align: center;
+  margin: 0px;
+}
+header{
+    background-color: black;
+    color: white;
+    padding: 10px;
+    margin: 0;
+    height: 10%; width: 100%;
+}
+.pokemon {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+}
+img {
+  width: 200px;
+  height: 200px;
+}
+button {
+  margin: 10px;
+  padding: 8px 15px;
+}
+input {
+  padding: 5px;
+  width: 200px;
+}

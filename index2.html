@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="estilos2.css" />
+ <title>Document</title>
+  </head>
+  <body>
+    <header>
+            <h1>pokemones</h1>
+    </header>
+    <input type="text" id="nombre" />
+    <button id="buscar">Buscar</button>
+    <div id="tarjeta"></div>
+    <br />
+    <button id="anterior">anterior</button>
+    <span id="pagina">1</span>
+    <button id="siguiente"> siguiente</button>
+
+    <script>
+      let pagina = 0;
+      function mostrar() {
+        document.getElementById("tarjeta").innerHTML = "";
+
+    fetch("https://pokeapi.co/api/v2/pokemon?limit=20&offset=" + (pagina * 20))
+        .then(function(res) {
+        return res.json();})
+        .then(function(datos) {
+        let tarjeta = document.getElementById("tarjeta");
+        let promesas = [];
+            for (let i = 0; i < datos.results.length; i++) {
+              let p = datos.results[i];
+              let promesa = fetch(p.url)
+                .then(function(r) {
+                  return r.json();
+                })
+                .then(function(detalle) {
+                  tarjeta.innerHTML += "<div><img src='" + detalle.sprites.front_default + "' alt='" + p.name + "'><p>" + p.name + "</p></div>";
+                }
+            );
+        promesas.push(promesa);}
+        Promise.all(promesas).then(function() {
+        document.getElementById("pagina").textContent = pagina + 1;
+            });}
+        );}
+
+      document.getElementById("siguiente").onclick = function () {
+        pagina++;
+        mostrar();};
+
+      document.getElementById("anterior").onclick = function () {
+        if (pagina > 0) {
+          pagina--;
+          mostrar();}
+      };
+
+      document.getElementById("buscar").onclick = function () {
+        let nombre = document.getElementById("nombre").value.toLowerCase();
+        fetch("https://pokeapi.co/api/v2/pokemon/" + nombre)
+          .then(function(res) {
+            return res.json();
+          })
+          .then(function(p) {
+            document.getElementById("tarjeta").innerHTML = "<div><img src='" + p.sprites.front_default + "' alt='" + p.name + "'><p>" + p.name + "</p></div>";
+            document.getElementById("pagina").textContent = "";
+          })
+          .catch( 'error');};
+
+      mostrar();
+    </script>
+  </body>
+</html>
